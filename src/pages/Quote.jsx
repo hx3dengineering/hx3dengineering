@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
+import { COMPANY } from '../company'
 
 const FORMATS = ['STL', 'STEP', 'IGES', 'OBJ', '3MF', 'DXF', 'PDF']
 
@@ -135,6 +136,11 @@ export default function Quote() {
                   <label>File links (optional)</label>
                   <input type="url" name="file_links" placeholder="Dropbox, WeTransfer, Google Drive link etc." />
                 </div>
+
+                <p className="form-privacy">
+                  Quote requests are handled by {COMPANY.legalName}. We treat your drawings and CAD files as confidential and use them only to quote for and make your parts.
+                  Our <Link to="/privacy">privacy notice</Link> explains what we collect, who can see it and how long we keep it, including the files you send.
+                </p>
 
                 <motion.button
                   type="submit"

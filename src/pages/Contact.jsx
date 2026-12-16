@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import PageTransition from '../components/PageTransition'
 import ScrollReveal from '../components/ScrollReveal'
+import { COMPANY } from '../company'
 
 export default function Contact() {
   const [status, setStatus] = useState('idle')
@@ -59,6 +60,11 @@ export default function Contact() {
                 <span className="label">Quotation requests</span>
                 <Link to="/quote">Use the quote form →</Link>
               </div>
+              <div className="contact-row">
+                <span className="label">Registered office (correspondence only)</span>
+                <span>{COMPANY.legalName}, {COMPANY.registeredOffice}</span>
+                <span className="contact-row-note">Postal correspondence only. We don't receive visitors, deliveries or collections at this address.</span>
+              </div>
               <div style={{ marginTop: 48, padding: 28, background: 'var(--bg-alt)', borderRadius: 'var(--radius)', border: '1px solid var(--border)' }}>
                 <div className="label" style={{ marginBottom: 12 }}>B2B enquiries only</div>
                 <p style={{ fontSize: '0.875rem', lineHeight: 1.7, color: 'var(--ink-mid)' }}>We work exclusively with engineering companies, manufacturers and industrial customers. We don't take consumer or hobbyist orders.</p>
@@ -88,6 +94,11 @@ export default function Contact() {
                 <div className="field"><label>Email address</label><input type="email" name="email" placeholder="you@company.com" required /></div>
                 <div className="field"><label>Subject</label><input type="text" name="subject" placeholder="What's your enquiry about?" required /></div>
                 <div className="field"><label>Message</label><textarea name="message" rows={6} placeholder="Your message" required /></div>
+
+                <p className="form-privacy">
+                  Your enquiry is handled by {COMPANY.legalName}. We use your details only to reply to you.
+                  Our <Link to="/privacy">privacy notice</Link> explains what we collect, who can see it and how long we keep it.
+                </p>
 
                 <motion.button
                   type="submit"

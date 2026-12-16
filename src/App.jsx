@@ -10,6 +10,7 @@ import Services from './pages/Services'
 import Capability from './pages/Capability'
 import Quote from './pages/Quote'
 import Contact from './pages/Contact'
+import Privacy from './pages/Privacy'
 
 function AnimatedRoutes() {
   const location = useLocation()
@@ -22,6 +23,7 @@ function AnimatedRoutes() {
         <Route path="/capability" element={<Capability />} />
         <Route path="/quote" element={<Quote />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy" element={<Privacy />} />
       </Routes>
     </AnimatePresence>
   )

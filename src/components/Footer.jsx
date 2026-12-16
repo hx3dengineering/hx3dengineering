@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { COMPANY } from '../company'
 
 export default function Footer() {
   return (
@@ -40,8 +41,18 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} HX3D Engineering Solutions. All rights reserved.</p>
-          <p>Precision · Innovation · Reliability</p>
+          <div className="footer-legal">
+            <p>&copy; {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.</p>
+            <p>
+              {COMPANY.legalName} is registered in {COMPANY.registeredIn}. Company number: {COMPANY.number}.
+              Registered office (correspondence only): {COMPANY.registeredOffice}.
+              {COMPANY.vatNumber && <> VAT number: {COMPANY.vatNumber}.</>}
+            </p>
+          </div>
+          <div className="footer-bottom-aside">
+            <Link to="/privacy">Privacy notice</Link>
+            <p>Precision · Innovation · Reliability</p>
+          </div>
         </div>
       </div>
     </footer>
